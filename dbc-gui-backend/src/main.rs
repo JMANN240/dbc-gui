@@ -14,7 +14,7 @@ use tokio::net::{TcpListener, UnixListener};
 use tower_http::cors::CorsLayer;
 
 use crate::api::{
-    register::post_register, token::post_token, user::get_user
+    message::{get_message, post_message}, register::post_register, token::post_token, user::get_user
 };
 
 mod api;
@@ -89,6 +89,8 @@ where
         .route("/register", post(post_register))
         .route("/token", post(post_token))
         .route("/user/{id}", get(get_user))
+        .route("/message", post(post_message))
+        .route("/message/{uuid}", get(get_message))
         .layer(CorsLayer::permissive().allow_headers([AUTHORIZATION, CONTENT_TYPE]))
         .with_state(state);
 

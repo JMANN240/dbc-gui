@@ -171,8 +171,25 @@ pub struct TokenResponse {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct PostMessageRequest {
+    pub name: String,
+    pub can_id: i64,
+    pub size: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct ReadMessage {
+    pub uuid: Uuid,
+    pub user_id: i64,
+    pub name: String,
+    pub can_id: i64,
+    pub size: i64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct ReadSignal {
-    pub id: Uuid,
+    pub uuid: Uuid,
+    pub message_uuid: Uuid,
     pub name: String,
     pub value_type: ValueType,
     pub byte_order: ByteOrder,
@@ -180,8 +197,8 @@ pub struct ReadSignal {
     pub length: u64,
     pub factor: f64,
     pub offset: f64,
-    pub min: f64,
-    pub max: f64,
-    pub unit: String,
+    pub min: Option<f64>,
+    pub max: Option<f64>,
+    pub unit: Option<String>,
     pub comment: String,
 }
